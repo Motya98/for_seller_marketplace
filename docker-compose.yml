@@ -1,0 +1,65 @@
+version: '3.8'
+
+services:
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+  celery_worker:
+    build:
+      context: .
+      dockerfile: Dockerfile.vps_1
+    command: celery -A vps_1:celery_app worker --loglevel=info
+    depends_on:
+      - redis
+    environment:
+      - REDIS_URL=redis://redis:6379/0
+    volumes:
+      - ./:/app
+
+  vps_1:
+    build:
+      context: .
+      dockerfile: Dockerfile.vps_1
+    ports:
+      - "8000:8000"
+    depends_on:
+      - redis
+      - celery_worker
+      - vps_2_1
+      - vps_2_2
+      - vps_2_3
+      - vps_2_4
+    environment:
+      - REDIS_URL=redis://redis:6379/0
+    volumes:
+      - ./:/app
+
+  vps_2_1:
+    build:
+      context: .
+      dockerfile: Dockerfile.vps_2
+    ports:
+      - "8001:8000"
+
+  vps_2_2:
+    build:
+      context: .
+      dockerfile: Dockerfile.vps_2
+    ports:
+      - "8002:8000"
+
+  vps_2_3:
+    build:
+      context: .
+      dockerfile: Dockerfile.vps_2
+    ports:
+      - "8003:8000"
+
+  vps_2_4:
+    build:
+      context: .
+      dockerfile: Dockerfile.vps_2
+    ports:
+      - "8004:8000"

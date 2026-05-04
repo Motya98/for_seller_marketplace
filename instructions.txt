@@ -1,0 +1,1 @@
+Сброс процессов: taskkill /F /IM python.exe

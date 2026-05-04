@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.Python
+.venv/
+venv/
+env/
+.env
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Docker
+*.log
+
+# Данные и результаты
+data/*.json
+!data/urls.json
+results.json
+parsing_results_*.json
+results_vps_*.json
+
+# Redis data
+redis-data/
+
+# Celery
+celerybeat-schedule
+celerybeat.pid
